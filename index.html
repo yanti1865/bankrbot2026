@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bankr.bot Wrapped 2026 — Your AI Onchain Year in Review</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bankr: {
+              bg: '#0D0B0A',
+              card: '#161210',
+              border: '#2E2522',
+              accent: '#FF5533',
+              blue: '#FFC93C',
+              cyan: '#FF8A3D',
+            }
+          },
+          animation: {
+            'float': 'float 4s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2.5s ease-in-out infinite',
+            'scan': 'scan 3s linear infinite',
+            'blink': 'blink 1.4s infinite',
+            'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+              '50%': { opacity: '0.9', transform: 'scale(1.06)' },
+            },
+            scan: {
+              '0%': { transform: 'translateY(-100%)' },
+              '100%': { transform: 'translateY(100%)' },
+            },
+            blink: {
+              '0%, 90%, 100%': { transform: 'scaleY(1)' },
+              '95%': { transform: 'scaleY(0.1)' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0D0B0A;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(255, 85, 51, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(255, 201, 60, 0.10) 0%, transparent 40%),
+        linear-gradient(rgba(255, 245, 235, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 245, 235, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .glass-card {
+      background: rgba(22, 18, 16, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(46, 37, 34, 0.95);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 85, 51, 0.45);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #FFFDF5 15%, #FFC93C 55%, #FF5533 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col font-sans selection:bg-bankr-accent selection:text-black">
+
+  <!-- Top Navigation (Modern Floating Glass Header) -->
+  <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-3 rounded-2xl bg-[#110E0D]/80 backdrop-blur-xl border border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.45)]">
+      <!-- Left Group: Logo + Launch Terminal CTA -->
+      <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+        <!-- Brand Logo (Animated Retro Terminal) -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="relative w-10 h-9 flex items-center justify-center shrink-0">
+            <div class="absolute inset-0 bg-bankr-accent/30 rounded-xl blur-md group-hover:bg-bankr-accent/55 transition"></div>
+            <svg class="relative w-10 h-9" viewBox="0 0 120 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer Casing (Cream) -->
+              <rect x="4" y="4" width="112" height="82" rx="8" fill="#F3EFE6" stroke="#181210" stroke-width="5"/>
+              <!-- Divider Line -->
+              <line x1="80" y1="4" x2="80" y2="86" stroke="#181210" stroke-width="4.5"/>
+              <!-- Screen Frame -->
+              <rect x="13" y="14" width="58" height="58" rx="12" fill="#FF5533" stroke="#181210" stroke-width="5.5"/>
+              <!-- Screen Eyes (Blinking Yellow) -->
+              <rect x="28" y="29" width="8" height="14" rx="2.5" fill="#FFC93C" class="origin-[32px_36px] animate-blink"/>
+              <rect x="48" y="29" width="8" height="14" rx="2.5" fill="#FFC93C" class="origin-[52px_36px] animate-blink"/>
+              <!-- Screen Smile -->
+              <path d="M24 51 L33 58 L51 58 L60 51" stroke="#FFC93C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Right Speaker Vents -->
+              <line x1="91" y1="15" x2="107" y2="15" stroke="#181210" stroke-width="4" stroke-linecap="round"/>
+              <line x1="87" y1="22" x2="111" y2="22" stroke="#181210" stroke-width="4" stroke-linecap="round"/>
+              <line x1="91" y1="29" x2="107" y2="29" stroke="#181210" stroke-width="4" stroke-linecap="round"/>
+              <!-- Right Sliders -->
+              <line x1="93" y1="50" x2="93" y2="75" stroke="#181210" stroke-width="4" stroke-linecap="round"/>
+              <line x1="88" y1="65" x2="98" y2="65" stroke="#181210" stroke-width="4" stroke-linecap="round"/>
+              <line x1="106" y1="50" x2="106" y2="75" stroke="#181210" stroke-width="4" stroke-linecap="round"/>
+              <line x1="101" y1="58" x2="111" y2="58" stroke="#181210" stroke-width="4" stroke-linecap="round"/>
+              <!-- Bottom Base Tray -->
+              <rect x="4" y="88" width="112" height="12" rx="4" fill="#F3EFE6" stroke="#181210" stroke-width="4.5"/>
+              <rect x="13" y="92" width="16" height="4" rx="2" fill="#181210"/>
+            </svg>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">bankr<span class="text-bankr-accent">.bot</span></span>
+            <span class="hidden sm:inline-flex text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-bankr-accent/15 text-bankr-accent border border-bankr-accent/30">Wrapped '26</span>
+          </div>
+        </a>
+
+        <!-- Subtle Vertical Divider -->
+        <span class="hidden sm:block h-6 w-px bg-white/10"></span>
+
+        <!-- Launch Terminal CTA Button -->
+        <a href="#search-section" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 rounded-xl bg-bankr-accent text-white hover:bg-[#ff6e52] active:scale-[0.98] transition shadow-[0_0_20px_rgba(255,85,51,0.3)] shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#FFC93C] animate-pulse"></span>
+          <span>Launch Terminal</span>
+        </a>
+      </div>
+
+      <!-- Right Group: Modern Pill Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-medium text-slate-300">
+        <a href="#stats" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/10 transition">Highlights</a>
+        <a href="#timeline" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/10 transition">Timeline</a>
+        <a href="#sdk" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/10 transition">Bankr SDK</a>
+        <a href="#search-section" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/10 transition">Check Wallet</a>
+        <a href="#ecosystem" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/10 transition">Features</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <section class="relative pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Large Animated BankrBot Mascot Logo (Matching Uploaded Retro Computer Logo) -->
+        <div class="flex justify-center mb-6 sm:mb-7">
+          <div class="relative w-28 h-24 sm:w-36 sm:h-32 animate-float">
+            <!-- Outer Glow Ring -->
+            <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-[#FF5533]/30 via-[#FFC93C]/15 to-[#FF8A3D]/25 blur-xl animate-pulse-glow"></div>
+            
+            <!-- Animated SVG Retro Computer Bot -->
+            <svg class="relative w-full h-full drop-shadow-[0_0_28px_rgba(255,85,51,0.4)]" viewBox="0 0 120 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer Casing (Warm Cream) -->
+              <rect x="4" y="4" width="112" height="82" rx="8" fill="#F3EFE6" stroke="#181210" stroke-width="4.5"/>
+              <!-- Divider Line -->
+              <line x1="80" y1="4" x2="80" y2="86" stroke="#181210" stroke-width="4"/>
+              
+              <!-- Screen Frame (Orange-Red) -->
+              <rect x="13" y="14" width="58" height="58" rx="12" fill="#FF5533" stroke="#181210" stroke-width="5"/>
+              <!-- Subtle Inner Screen Highlight -->
+              <rect x="17" y="18" width="50" height="50" rx="8" fill="url(#screenGlow)" opacity="0.45"/>
+              
+              <!-- Eyes (Blinking Yellow) -->
+              <rect x="28" y="29" width="8.5" height="15" rx="2.5" fill="#FFC93C" class="origin-[32px_36px] animate-blink"/>
+              <rect x="48" y="29" width="8.5" height="15" rx="2.5" fill="#FFC93C" class="origin-[52px_36px] animate-blink"/>
+              
+              <!-- Happy Terminal Smile -->
+              <path d="M24 51 L33 58.5 L51 58.5 L60 51" stroke="#FFC93C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              
+              <!-- Right Speaker Vents -->
+              <line x1="91" y1="15" x2="107" y2="15" stroke="#181210" stroke-width="3.8" stroke-linecap="round"/>
+              <line x1="87" y1="22" x2="111" y2="22" stroke="#181210" stroke-width="3.8" stroke-linecap="round"/>
+              <line x1="91" y1="29" x2="107" y2="29" stroke="#181210" stroke-width="3.8" stroke-linecap="round"/>
+              
+              <!-- Right Vertical Sliders -->
+              <line x1="93" y1="49" x2="93" y2="75" stroke="#181210" stroke-width="3.8" stroke-linecap="round"/>
+              <line x1="88" y1="65" x2="98" y2="65" stroke="#181210" stroke-width="3.8" stroke-linecap="round"/>
+              
+              <line x1="106" y1="49" x2="106" y2="75" stroke="#181210" stroke-width="3.8" stroke-linecap="round"/>
+              <line x1="101" y1="58" x2="111" y2="58" stroke="#181210" stroke-width="3.8" stroke-linecap="round"/>
+              
+              <!-- Bottom Base Tray -->
+              <rect x="4" y="88" width="112" height="12" rx="4" fill="#F3EFE6" stroke="#181210" stroke-width="4.5"/>
+              <rect x="13" y="92" width="18" height="4" rx="2" fill="#181210"/>
+              
+              <defs>
+                <radialGradient id="screenGlow" cx="50%" cy="40%" r="60%">
+                  <stop stop-color="#FFC93C" stop-opacity="0.8"/>
+                  <stop offset="1" stop-color="#FF5533" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] backdrop-blur-md border border-white/10 text-[11px] sm:text-xs font-mono text-slate-200 tracking-wide mb-5 shadow-[0_4px_20px_rgba(0,0,0,0.25)]">
+          <span class="w-2 h-2 rounded-full bg-bankr-accent animate-ping"></span>
+          <span>2026 ONCHAIN RECAP &bull; BASE &bull; ROBINHOOD &bull; FARCASTER</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] mb-4">
+          Your 2026 <br class="sm:hidden" />
+          <span class="gradient-text">Bankr.bot Wrapped</span>
+        </h1>
+
+        <p class="text-slate-400 text-sm sm:text-lg max-w-xl mx-auto mb-8 leading-relaxed">
+          Every natural-language swap, cross-chain bridge, Bankr launch, and $BNKR stake executed by your AI trading agent in 2026—decoded into one shareable scorecard.
+        </p>
+
+        <!-- Search Wallet Box -->
+        <div id="search-section" class="max-w-2xl mx-auto scroll-mt-24">
+          <form id="walletForm" class="relative group">
+            <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-bankr-accent/40 via-cyan-500/30 to-bankr-blue/40 blur opacity-40 group-focus-within:opacity-80 transition duration-300"></div>
+            <div class="relative flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 rounded-2xl bg-bankr-card border border-bankr-border shadow-2xl">
+              <div class="flex items-center flex-grow pl-3 pr-2 py-2 sm:py-0">
+                <svg class="w-5 h-5 text-slate-500 mr-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+                </svg>
+                <input
+                  id="walletInput"
+                  type="text"
+                  placeholder="Enter wallet (0x...), .base.eth, or @handle"
+                  class="w-full bg-transparent text-white placeholder-slate-500 font-mono text-sm sm:text-base focus:outline-none"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                id="searchBtn"
+                class="px-6 py-3 rounded-xl bg-bankr-accent hover:bg-[#ff6e52] text-white font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 shrink-0 cursor-pointer shadow-[0_0_20px_rgba(255,85,51,0.28)]"
+              >
+                <span>Generate Wrapped</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Quick Try Examples -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs text-slate-400">
+            <span>Try demo:</span>
+            <button type="button" data-sample="vitalik.eth" class="sample-btn px-2.5 py-1 rounded-md bg-slate-900 border border-bankr-border hover:border-bankr-accent/60 hover:text-white font-mono transition">vitalik.eth</button>
+            <button type="button" data-sample="@bankrbot" class="sample-btn px-2.5 py-1 rounded-md bg-slate-900 border border-bankr-border hover:border-bankr-accent/60 hover:text-white font-mono transition">@bankrbot</button>
+            <button type="button" data-sample="0x0000...dEaD" class="sample-btn px-2.5 py-1 rounded-md bg-slate-900 border border-bankr-border hover:border-bankr-accent/60 hover:text-white font-mono transition">0x0000...dEaD</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Wallet Search Result Container (Hidden until searched) -->
+    <section id="resultSection" class="hidden px-4 sm:px-6 pb-20">
+      <div class="max-w-4xl mx-auto">
+        <!-- Loading State -->
+        <div id="loadingCard" class="hidden glass-card rounded-3xl p-10 text-center">
+          <div class="w-12 h-12 border-4 border-bankr-accent/20 border-t-bankr-accent rounded-full animate-spin mx-auto mb-4"></div>
+          <p class="font-mono text-bankr-accent text-sm mb-1">Scanning Base, Robinhood & Farcaster logs...</p>
+          <p class="text-slate-400 text-xs" id="loadingAddress">Querying onchain data</p>
+        </div>
+
+        <!-- Wrapped Scorecard Result -->
+        <div id="wrappedCard" class="hidden animate-fade-in-up glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden border border-bankr-accent/40 shadow-[0_0_50px_rgba(0,255,148,0.1)]">
+          <!-- Top Accent Bar -->
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-bankr-accent via-cyan-400 to-bankr-blue"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-bankr-border">
+            <div>
+              <p class="text-xs font-mono uppercase tracking-widest text-bankr-accent mb-1">Bankr.bot 2026 Identity Card</p>
+              <h2 id="resWallet" class="text-2xl sm:text-3xl font-bold font-mono text-white break-all">0x0000...0000</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="resPersona" class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide bg-bankr-accent/15 text-bankr-accent border border-bankr-accent/30">
+                Agentic Whale
+              </span>
+            </div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="p-4 rounded-2xl bg-slate-900/80 border border-bankr-border">
+              <p class="text-xs text-slate-400 mb-1">Total Commands</p>
+              <p id="resCommands" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">0</p>
+              <p class="text-[11px] text-bankr-accent mt-1">via X & Farcaster</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900/80 border border-bankr-border">
+              <p class="text-xs text-slate-400 mb-1">2026 Swap Volume</p>
+              <p id="resVolume" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">$0</p>
+              <p class="text-[11px] text-cyan-400 mt-1">Base + Robinhood</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900/80 border border-bankr-border">
+              <p class="text-xs text-slate-400 mb-1">$BNKR Staked Boost</p>
+              <p id="resBoost" class="text-2xl sm:text-3xl font-extrabold font-mono text-bankr-accent">1.00x</p>
+              <p class="text-[11px] text-slate-400 mt-1">Loyalty Multiplier</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900/80 border border-bankr-border">
+              <p class="text-xs text-slate-400 mb-1">Top Token Traded</p>
+              <p id="resToken" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">$BNKR</p>
+              <p class="text-[11px] text-emerald-400 mt-1">Most frequent pair</p>
+            </div>
+          </div>
+
+          <!-- Highlight Quote -->
+          <div class="p-4 rounded-2xl bg-bankr-bg/70 border border-bankr-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-mono text-slate-500 mb-1">Top 2026 Wrapped Prompt</p>
+              <p id="resPrompt" class="text-sm sm:text-base font-mono text-slate-200">"@bankrbot show my 2026 wrapped PnL &amp; rewards"</p>
+            </div>
+            <button id="shareBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white text-black hover:bg-bankr-accent font-semibold text-xs sm:text-sm transition shrink-0">
+              Share to X / Farcaster
+            </button>
+          </div>
+          <p id="shareFeedback" class="hidden text-center text-xs font-mono text-bankr-accent mt-3">Copied your 2026 Wrapped summary to clipboard!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global 2026 Stats Section -->
+    <section id="stats" class="px-4 sm:px-6 pb-20">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+          <div>
+            <p class="text-xs font-mono text-bankr-accent uppercase tracking-widest mb-1">Global Snapshot</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">Bankr Ecosystem in 2026</h2>
+          </div>
+          <p class="text-xs font-mono text-slate-500">Live &amp; simulated recap metrics</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="glass-card rounded-2xl p-6 transition">
+            <div class="w-10 h-10 rounded-xl bg-bankr-accent/10 border border-bankr-accent/25 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-bankr-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <p class="text-3xl font-extrabold font-mono text-white mb-1">24.64B</p>
+            <p class="text-sm font-medium text-slate-300">Total $BNKR Staked</p>
+            <p class="text-xs text-slate-500 mt-2">With 30% of launch revenue streaming weekly rewards to stakers across the ecosystem.</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 transition">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+              </svg>
+            </div>
+            <p class="text-3xl font-extrabold font-mono text-white mb-1">Base &amp; Robinhood</p>
+            <p class="text-sm font-medium text-slate-300">Cross-Chain Swaps</p>
+            <p class="text-xs text-slate-500 mt-2">Instant bridging, limit orders, and token deployments triggered directly inside X and Farcaster.</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 transition">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <p class="text-3xl font-extrabold font-mono text-white mb-1">$450K+</p>
+            <p class="text-sm font-medium text-slate-300">Distributed to Stakers</p>
+            <p class="text-xs text-slate-500 mt-2">Weekly reward streams with up to 2x boost multipliers for long-term holders.</p>
+          </div>
+        </div>
+
+        <!-- Extended 2026 Metrics Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-xs font-mono text-slate-400 mb-1">Natural-Language Prompts</p>
+            <p class="text-2xl font-extrabold font-mono text-bankr-accent">4.8M+</p>
+            <p class="text-[11px] text-slate-500 mt-1">Executed on X, Farcaster &amp; Terminal</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-xs font-mono text-slate-400 mb-1">Bankr Tokens Deployed</p>
+            <p class="text-2xl font-extrabold font-mono text-white">128,400+</p>
+            <p class="text-[11px] text-slate-500 mt-1">Launched in a single reply</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-xs font-mono text-slate-400 mb-1">Active AI Wallets</p>
+            <p class="text-2xl font-extrabold font-mono text-cyan-400">315K+</p>
+            <p class="text-[11px] text-slate-500 mt-1">Embedded cross-chain accounts</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-xs font-mono text-slate-400 mb-1">Avg. Execution Time</p>
+            <p class="text-2xl font-extrabold font-mono text-emerald-400">~1.8s</p>
+            <p class="text-[11px] text-slate-500 mt-1">From message to onchain confirmation</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2026 Year in Review Timeline -->
+    <section id="timeline" class="px-4 sm:px-6 pb-20 scroll-mt-24">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-8">
+          <p class="text-xs font-mono text-bankr-accent uppercase tracking-widest mb-1">Milestones</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Bankr.bot 2026 Timeline</h2>
+          <p class="text-sm text-slate-400 mt-2 max-w-2xl">
+            How Bankr evolved from a simple social trading bot into the leading autonomous AI financial terminal across Base, Robinhood, and Farcaster in 2026.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Q1 -->
+          <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+            <div class="text-xs font-mono font-bold text-bankr-accent mb-2">Q1 2026</div>
+            <h3 class="text-lg font-bold text-white mb-2">Multi-Chain Expansion</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Full Robinhood &amp; Base cross-chain bridging launched natively inside X and Farcaster replies. Users began moving liquidity seamlessly with zero browser extensions.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+            <div class="text-xs font-mono font-bold text-cyan-400 mb-2">Q2 2026</div>
+            <h3 class="text-lg font-bold text-white mb-2">Bankr Private Terminal</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Introduction of the encrypted Private Terminal, enabling stealth swaps, automated DCA schedules, limit orders, and stop-loss protection powered by natural language.
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+            <div class="text-xs font-mono font-bold text-blue-400 mb-2">Q3 2026</div>
+            <h3 class="text-lg font-bold text-white mb-2">Staking V2 &amp; Revenue Share</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Over 24B $BNKR staked as weekly reward streaming rolled out. 30% of launch and trading revenue now flows directly back to loyal stakers with up to 2x boosts.
+            </p>
+          </div>
+
+          <!-- Q4 -->
+          <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+            <div class="text-xs font-mono font-bold text-emerald-400 mb-2">Q4 2026</div>
+            <h3 class="text-lg font-bold text-white mb-2">Bankr SDK &amp; Agent Mode</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Launch of the official <strong>Bankr SDK</strong> and Autonomous Agent Mode v3, allowing developers to embed natural-language swaps, cross-chain routing, and token launches into any app.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newest Features & Bankr SDK Spotlight Section -->
+    <section id="sdk" class="px-4 sm:px-6 pb-20 scroll-mt-24">
+      <div class="max-w-6xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 border border-cyan-500/30 relative overflow-hidden">
+          <!-- Subtle top accent -->
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-bankr-accent to-blue-500"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <!-- Left Content: SDK & Latest Features -->
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-[11px] font-mono font-semibold uppercase tracking-wider mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                New Release &bull; Q4 2026
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">
+                Introducing the <span class="gradient-text">Bankr SDK</span>
+              </h2>
+              <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                Build autonomous onchain experiences directly into your dApps, Telegram bots, AI agents, or web terminals with just a few lines of TypeScript. No manual ABI wiring or bridge routing needed.
+              </p>
+
+              <div class="space-y-3 mb-6">
+                <div class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-md bg-bankr-accent/15 text-bankr-accent flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+                  <p class="text-xs sm:text-sm text-slate-300"><strong class="text-white">Natural-Language Execution API:</strong> Pass plain English intents to execute swaps, limit orders, and cross-chain transfers programmatically.</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-md bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+                  <p class="text-xs sm:text-sm text-slate-300"><strong class="text-white">x402 Micropayments &amp; Agent Wallets:</strong> Equip your AI agents with scoped session keys and automated fee-splitting out of the box.</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-md bg-blue-500/15 text-blue-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+                  <p class="text-xs sm:text-sm text-slate-300"><strong class="text-white">Webhooks &amp; Real-Time Streaming:</strong> Subscribe to onchain fills, token deployments, and wallet PnL updates via WebSockets.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-bankr-border font-mono text-xs text-bankr-accent">npm i @bankr/sdk</span>
+                <span class="text-xs font-mono text-slate-500">TypeScript &bull; Node.js &bull; Edge Ready</span>
+              </div>
+            </div>
+
+            <!-- Right Content: Code Terminal Mockup -->
+            <div class="rounded-2xl bg-[#05080D] border border-bankr-border overflow-hidden shadow-2xl">
+              <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-bankr-border">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <span class="text-[11px] font-mono text-slate-400">agent.ts</span>
+              </div>
+              <pre class="p-4 sm:p-5 text-[11px] sm:text-xs font-mono leading-relaxed overflow-x-auto text-slate-300"><code><span class="text-cyan-400">import</span> { BankrClient } <span class="text-cyan-400">from</span> <span class="text-emerald-300">'@bankr/sdk'</span>;
+
+<span class="text-slate-500">// Initialize Bankr AI Agent SDK</span>
+<span class="text-cyan-400">const</span> bankr = <span class="text-cyan-400">new</span> <span class="text-amber-300">BankrClient</span>({
+  apiKey: process.env.<span class="text-white">BANKR_API_KEY</span>,
+  chains: [<span class="text-emerald-300">'base'</span>, <span class="text-emerald-300">'robinhood'</span>],
+});
+
+<span class="text-slate-500">// Execute a natural-language trade</span>
+<span class="text-cyan-400">const</span> result = <span class="text-cyan-400">await</span> bankr.<span class="text-amber-300">prompt</span>(
+  <span class="text-emerald-300">'Swap $250 USDC to $BNKR on Base if gas &lt; 0.05 gwei'</span>
+);
+
+console.<span class="text-amber-300">log</span>(<span class="text-emerald-300">'Tx confirmed:'</span>, result.txHash);</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Features & Capabilities Grid -->
+    <section id="ecosystem" class="px-4 sm:px-6 pb-20 scroll-mt-24">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-8">
+          <p class="text-xs font-mono text-bankr-accent uppercase tracking-widest mb-1">Core Capabilities</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">What Bankr.bot Unlocked in 2026</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-base font-bold text-white mb-2">1. Conversational Swaps &amp; Limit Orders</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Simply tag <span class="font-mono text-bankr-accent">@bankrbot</span> with instructions like <em>"buy $200 of ETH if it dips 5%"</em>. Bankr routes across top DEX aggregators for optimal slippage.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-base font-bold text-white mb-2">2. One-Click Bankr Token Launches</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Creators launched over 128K tokens directly from social feeds across <span class="text-white font-medium">Base, ETH, BNB, Elysium, and Robinhood</span>. Bankr handles smart contract deployment, initial liquidity pairing, and automated creator fee routing.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-base font-bold text-white mb-2">3. Zero-Friction Cross-Chain Bridging</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Move assets between Base, Robinhood, Ethereum Mainnet, and Arbitrum in seconds without switching wallets or manually approving bridge contracts.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-base font-bold text-white mb-2">4. Embedded Smart Wallets</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Every X and Farcaster account gets an instant non-custodial embedded wallet secured by passkeys and session keys—no seed phrase juggling required.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-base font-bold text-white mb-2">5. Weekly $BNKR Staking Streams</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Stakers earn real protocol yield every week, boosted by staking duration and onchain activity multipliers calculated inside the Bankr Terminal.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-base font-bold text-white mb-2">6. Real-Time Portfolio Intelligence</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Ask Bankr for PnL breakdowns, whale wallet alerts, token contract safety audits, and gas-optimized execution windows at any time.
+            </p>
+          </div>
+        </div>
+
+        <!-- Supported Token Launch Networks Strip -->
+        <div class="glass-card rounded-2xl p-6 mb-10 border border-bankr-blue/25">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="text-xs font-mono text-bankr-blue uppercase tracking-widest mb-0.5">Multi-Chain Launchpad</p>
+              <h3 class="text-lg font-bold text-white">Supported Token Launch Networks</h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bankr-blue/10 border border-bankr-blue/25 text-[11px] font-mono text-bankr-blue w-fit">
+              5 Active Chains
+            </span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 font-mono text-xs">
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-bankr-border flex items-center justify-between">
+              <span class="text-white font-semibold">Ethereum</span>
+              <span class="text-emerald-400">Live</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-bankr-border flex items-center justify-between">
+              <span class="text-white font-semibold">BNB Chain</span>
+              <span class="text-bankr-blue">Live</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-bankr-border flex items-center justify-between">
+              <span class="text-white font-semibold">Elysium</span>
+              <span class="text-bankr-accent">New</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-bankr-border flex items-center justify-between">
+              <span class="text-white font-semibold">Base</span>
+              <span class="text-cyan-400">Live</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-bankr-border flex items-center justify-between">
+              <span class="text-white font-semibold">Robinhood</span>
+              <span class="text-emerald-400">Live</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Token & Stock Pairs Showcase Strip -->
+        <div class="glass-card rounded-2xl p-6 mb-10 border border-cyan-500/25">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="text-xs font-mono text-cyan-400 uppercase tracking-widest mb-0.5">Cross-Asset Liquidity</p>
+              <h3 class="text-lg font-bold text-white">Popular Token &amp; Stock Pairs (2026)</h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bankr-accent/10 border border-bankr-accent/25 text-[11px] font-mono text-bankr-accent w-fit">
+              <span class="w-1.5 h-1.5 rounded-full bg-bankr-accent animate-pulse"></span>
+              24/7 Onchain Market
+            </span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-bankr-border flex items-center justify-between">
+              <span class="text-white font-semibold">$SPY / USDG</span>
+              <span class="text-bankr-accent">+1.8%</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-bankr-border flex items-center justify-between">
+              <span class="text-white font-semibold">$ETH / TSLA</span>
+              <span class="text-cyan-400">+3.1%</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-bankr-border flex items-center justify-between">
+              <span class="text-white font-semibold">$GME / USDG</span>
+              <span class="text-emerald-400">+4.7%</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-bankr-border flex items-center justify-between">
+              <span class="text-white font-semibold">$USDC / NVDA</span>
+              <span class="text-bankr-blue">+2.4%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Tokens Launched on Bankr.bot -->
+        <div class="mb-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+            <div>
+              <p class="text-xs font-mono text-bankr-accent uppercase tracking-widest mb-0.5">2026 Leaderboard</p>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Top Tokens Launched on Bankr.bot</h3>
+            </div>
+            <p class="text-xs font-mono text-slate-500">Ranked by 2026 trading volume</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- Token 1 -->
+            <div class="p-4 rounded-2xl bg-slate-900/80 border border-bankr-border hover:border-bankr-accent/50 transition">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-bankr-accent/20 border border-bankr-accent/40 flex items-center justify-center font-mono font-bold text-bankr-accent text-xs">BNKR</div>
+                  <div>
+                    <p class="text-sm font-bold text-white">$BNKR</p>
+                    <p class="text-[10px] font-mono text-slate-400">Flagship Agent</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-bankr-accent/15 text-bankr-accent">#1</span>
+              </div>
+              <div class="flex items-baseline justify-between font-mono text-xs pt-2 border-t border-bankr-border/60">
+                <span class="text-slate-400">2026 Vol</span>
+                <span class="text-white font-semibold">$142.8M</span>
+              </div>
+            </div>
+
+            <!-- Token 2 -->
+            <div class="p-4 rounded-2xl bg-slate-900/80 border border-bankr-border hover:border-bankr-blue/50 transition">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-bankr-blue/20 border border-bankr-blue/40 flex items-center justify-center font-mono font-bold text-bankr-blue text-xs">DRB</div>
+                  <div>
+                    <p class="text-sm font-bold text-white">$DRB</p>
+                    <p class="text-[10px] font-mono text-slate-400">DebtReliefBot</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-bankr-blue/15 text-bankr-blue">#2</span>
+              </div>
+              <div class="flex items-baseline justify-between font-mono text-xs pt-2 border-t border-bankr-border/60">
+                <span class="text-slate-400">2026 Vol</span>
+                <span class="text-white font-semibold">$84.6M</span>
+              </div>
+            </div>
+
+            <!-- Token 3 -->
+            <div class="p-4 rounded-2xl bg-slate-900/80 border border-bankr-border hover:border-bankr-cyan/50 transition">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-bankr-cyan/20 border border-bankr-cyan/40 flex items-center justify-center font-mono font-bold text-bankr-cyan text-xs">SURP</div>
+                  <div>
+                    <p class="text-sm font-bold text-white">$SURPLUS</p>
+                    <p class="text-[10px] font-mono text-slate-400">AI Treasury</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-bankr-cyan/15 text-bankr-cyan">#3</span>
+              </div>
+              <div class="flex items-baseline justify-between font-mono text-xs pt-2 border-t border-bankr-border/60">
+                <span class="text-slate-400">2026 Vol</span>
+                <span class="text-white font-semibold">$52.9M</span>
+              </div>
+            </div>
+
+            <!-- Token 4 -->
+            <div class="p-4 rounded-2xl bg-slate-900/80 border border-bankr-border hover:border-emerald-500/50 transition">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-mono font-bold text-emerald-400 text-xs">LIEN</div>
+                  <div>
+                    <p class="text-sm font-bold text-white">$LIENFI</p>
+                    <p class="text-[10px] font-mono text-slate-400">DeFi Credit</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">#4</span>
+              </div>
+              <div class="flex items-baseline justify-between font-mono text-xs pt-2 border-t border-bankr-border/60">
+                <span class="text-slate-400">2026 Vol</span>
+                <span class="text-white font-semibold">$41.2M</span>
+              </div>
+            </div>
+
+            <!-- Token 5 -->
+            <div class="p-4 rounded-2xl bg-slate-900/80 border border-bankr-border hover:border-purple-500/50 transition">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center font-mono font-bold text-purple-400 text-xs">AEON</div>
+                  <div>
+                    <p class="text-sm font-bold text-white">$AEON</p>
+                    <p class="text-[10px] font-mono text-slate-400">AI Payments</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-400">#5</span>
+              </div>
+              <div class="flex items-baseline justify-between font-mono text-xs pt-2 border-t border-bankr-border/60">
+                <span class="text-slate-400">2026 Vol</span>
+                <span class="text-white font-semibold">$36.7M</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Banner -->
+        <div class="glass-card rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-bankr-accent/30">
+          <div class="max-w-xl">
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Ready to command 2027?</h3>
+            <p class="text-slate-400 text-sm sm:text-base">
+              From Private Terminal trading to instant Bankr token launches and automated stop orders, Bankr.bot makes onchain execution as easy as sending a message.
+            </p>
+          </div>
+          <a href="#search-section" class="px-6 py-3 rounded-xl bg-bankr-accent hover:bg-[#ff6e52] text-white font-bold text-sm transition shrink-0 shadow-[0_0_20px_rgba(255,85,51,0.3)]">
+            Back to Wallet Search
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modern Footer -->
+  <footer class="border-t border-white/10 bg-[#0A0807]/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-bankr-accent"></span>
+        <span class="font-bold text-sm text-white">bankr<span class="text-bankr-accent">.bot</span></span>
+        <span class="text-xs font-mono text-slate-500">&bull; Wrapped 2026</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-mono text-slate-400">
+        <a href="#stats" class="hover:text-white transition">Highlights</a>
+        <a href="#timeline" class="hover:text-white transition">Timeline</a>
+        <a href="#sdk" class="hover:text-white transition">SDK</a>
+        <a href="#search-section" class="hover:text-white transition">Search Wallet</a>
+      </div>
+
+      <p class="text-[11px] font-mono text-slate-500 text-center sm:text-right">
+        &copy; 2026 Bankr.bot &bull; Demo Preview
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    const form = document.getElementById('walletForm');
+    const walletInput = document.getElementById('walletInput');
+    const resultSection = document.getElementById('resultSection');
+    const loadingCard = document.getElementById('loadingCard');
+    const loadingAddress = document.getElementById('loadingAddress');
+    const wrappedCard = document.getElementById('wrappedCard');
+    const shareBtn = document.getElementById('shareBtn');
+    const shareFeedback = document.getElementById('shareFeedback');
+
+    // Deterministic pseudo-random generator so each wallet always shows consistent demo stats
+    function hashString(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = (hash << 5) - hash + str.charCodeAt(i);
+        hash |= 0;
+      }
+      return Math.abs(hash);
+    }
+
+    const personas = [
+      'Agentic Whale',
+      'Farcaster Sniper',
+      'Base OG Trader',
+      'Cross-Chain Nomad',
+      'Bankr Launcher',
+      'Diamond Staker'
+    ];
+
+    const tokens = ['$BNKR', '$ETH', '$HOOD', '$USDC', '$DEGEN', '$BNKR'];
+    const prompts = [
+      '"@bankrbot show my 2026 wrapped PnL & top trade"',
+      '"@bankrbot recap my total $BNKR rewards in 2026"',
+      '"@bankrbot summarize my 2026 Base & Robinhood volume"',
+      '"@bankrbot generate my 2026 onchain wrapped card"',
+      '"@bankrbot what was my best token call of 2026?"'
+    ];
+
+    let currentSummary = '';
+
+    function showWrapped(address) {
+      const cleanAddr = address.trim();
+      if (!cleanAddr) return;
+
+      resultSection.classList.remove('hidden');
+      wrappedCard.classList.add('hidden');
+      loadingCard.classList.remove('hidden');
+      shareFeedback.classList.add('hidden');
+      loadingAddress.textContent = `Fetching 2026 history for ${cleanAddr}...`;
+
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      setTimeout(() => {
+        const seed = hashString(cleanAddr.toLowerCase());
+        const commands = 42 + (seed % 950);
+        const volume = 4200 + (seed % 145000);
+        const boost = (1.05 + ((seed % 95) / 100)).toFixed(2);
+        const persona = personas[seed % personas.length];
+        const token = tokens[seed % tokens.length];
+        const prompt = prompts[seed % prompts.length];
+
+        document.getElementById('resWallet').textContent = cleanAddr;
+        document.getElementById('resPersona').textContent = persona;
+        document.getElementById('resCommands').textContent = commands.toLocaleString();
+        document.getElementById('resVolume').textContent = '$' + volume.toLocaleString();
+        document.getElementById('resBoost').textContent = boost + 'x';
+        document.getElementById('resToken').textContent = token;
+        document.getElementById('resPrompt').textContent = prompt;
+
+        currentSummary = `My Bankr.bot Wrapped 2026\nWallet: ${cleanAddr}\nPersona: ${persona}\nCommands: ${commands}\nVolume: $${volume.toLocaleString()}\nTop Token: ${token}`;
+
+        loadingCard.classList.add('hidden');
+        wrappedCard.classList.remove('hidden');
+      }, 950);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      showWrapped(walletInput.value);
+    });
+
+    document.querySelectorAll('.sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sample = btn.getAttribute('data-sample');
+        walletInput.value = sample;
+        showWrapped(sample);
+      });
+    });
+
+    shareBtn.addEventListener('click', () => {
+      const textarea = document.createElement('textarea');
+      textarea.value = currentSummary;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        shareFeedback.textContent = 'Copied your 2026 Wrapped summary to clipboard!';
+        shareFeedback.classList.remove('hidden');
+        setTimeout(() => shareFeedback.classList.add('hidden'), 3000);
+      } catch (err) {
+        shareFeedback.textContent = 'Unable to copy automatically. Please copy manually.';
+        shareFeedback.classList.remove('hidden');
+      }
+      document.body.removeChild(textarea);
+    });
+  </script>
+</body>
+</html>
